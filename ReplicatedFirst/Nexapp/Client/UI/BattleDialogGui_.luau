@@ -1,0 +1,70 @@
+--!strict
+
+local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local BaseGui_ = require(ReplicatedFirst.Nexsys.Client.BaseGui_)
+local Types = require(ReplicatedFirst.Nexapp.Common.Types)
+local PlayerData = require(ReplicatedFirst.Nexapp.Common.System.PlayerData)
+local SystemDataModule_ = require(ReplicatedFirst.Nexsys.Client.SystemDataModule_)
+local TeleportService = game:GetService("TeleportService")
+local MAGIC_BATTLE_PLACE_ID = 72561878208250
+
+
+--- @class ShopGui_ : BaseGui_
+local BattleDialogGui_ = {}
+BattleDialogGui_.__index = BattleDialogGui_
+setmetatable(BattleDialogGui_, BaseGui_)
+BattleDialogGui_.instance = nil
+
+----------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------
+-- GetInstance
+--- @return ShopGui_
+function BattleDialogGui_.GetInstance()
+	return BattleDialogGui_.instance
+end
+
+--========================
+-- private method
+--========================
+
+local function Init(self, gui : ScreenGui)
+	self:WaitForLoaded(gui)
+	self:WaitForSaveDataLoaded()
+	self:SetZoomShowHide(true)
+	self:SetFlyInShowHide(false)
+	
+	self.LoadingText = self:FindDescendant("LoadingTextLabel") :: TextLabel
+	self.playButton = self:FindDescendant("PlayButton") :: TextButton
+	
+	self:SetupButtonByName("PlayButton", function()
+		print("selected")
+		--TeleportService:Teleport(MAGIC_BATTLE_PLACE_ID)
+		self.LoadingText.Visible = true
+		self.playButton.Visible = false
+	end)
+	--[[
+	self:SetupButtonByName("ImageButton", function()
+		print("selected")
+	end)
+	]]
+	
+end
+
+--========================
+-- public method
+--========================
+
+function BattleDialogGui_:OnShow()
+	self.LoadingText.Visible = false
+	self.playButton.Visible = true
+end
+
+function BattleDialogGui_.new(...)
+	local self = setmetatable(BaseGui_.new(...), BattleDialogGui_)
+	Init(self, ...)
+	BattleDialogGui_.instance = self
+	return self
+end
+
+
+return BattleDialogGui_
