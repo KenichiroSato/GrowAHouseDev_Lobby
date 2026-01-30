@@ -41,6 +41,21 @@ local function Init(self, gui : ScreenGui)
 		--TeleportService:Teleport(MAGIC_BATTLE_PLACE_ID)
 		self.LoadingText.Visible = true
 		self.playButton.Visible = false
+
+		local originalText = self.LoadingText.Text
+		local dotCount = 0
+
+		task.spawn(function()
+			while self.LoadingText.Visible do
+				dotCount = dotCount + 1
+				if dotCount >= 5 then
+					dotCount = 0
+				end
+				self.LoadingText.Text = originalText .. string.rep(".", dotCount)
+				task.wait(1)
+			end
+			self.LoadingText.Text = originalText
+		end)
 	end)
 	--[[
 	self:SetupButtonByName("ImageButton", function()
