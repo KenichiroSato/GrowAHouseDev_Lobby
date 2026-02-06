@@ -6,6 +6,7 @@ local Types = require(ReplicatedFirst.Nexapp.Common.Types)
 local PlayerData = require(ReplicatedFirst.Nexapp.Common.System.PlayerData)
 local SystemDataModule_ = require(ReplicatedFirst.Nexsys.Client.SystemDataModule_)
 local BattleDialogGui_ = require(ReplicatedFirst.Nexapp.Client.UI.BattleDialogGui_)
+local ProgressFlagData = require(ReplicatedFirst.Nexapp.Data.ProgressFlagData)
 
 --- @class ShopGui_ : BaseGui_
 local BattleIconGui_ = {}
@@ -28,7 +29,9 @@ end
 local function Init(self, gui : ScreenGui)
 	self:WaitForLoaded(gui)
 	self:WaitForSaveDataLoaded()
-	
+	SystemDataModule_.WaitUntilLoadingScreenEnded()
+	self:SetUpdate(true)
+
 	self:SetupButtonByName("ImageButton", function()
 		print("selected")
 		BattleDialogGui_.GetInstance():Show()
@@ -47,5 +50,9 @@ function BattleIconGui_.new(...)
 	return self
 end
 
+function BattleIconGui_:onUpdate(dt: number)
+	local shouldShow = PlayerData:IsProgressFlag(ProgressFlagData.Flag_FirstItemPlaceComplete)
+	self:SetEnabled(shouldShow)
+end
 
 return BattleIconGui_

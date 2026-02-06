@@ -8,6 +8,7 @@ LogDefine.OnboardingFunnel = {
 	FirstBuildComplete = { Step = 3, StepName = "FirstBuildComplete" },
 	FirstPurchaseComplete = { Step = 4, StepName = "FirstPurchaseComplete" },
 	FirstItemPlaceComplete = { Step = 5, StepName = "FirstItemPlaceComplete" },
+	FirstMagicBattle       = { Step = 6, StepName = "FirstMagicBattle" },
 }
 
 return LogDefine

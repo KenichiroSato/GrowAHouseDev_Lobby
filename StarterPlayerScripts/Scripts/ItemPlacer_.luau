@@ -17,8 +17,11 @@ local ItemMoveEvent = ReplicatedStorage:WaitForChild("RemoteEvent"):WaitForChild
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
 local SysTypes = require(ReplicatedFirst.Nexsys.Common.Types)
 local SingleTapDetector_: SysTypes.SingleTapDetector_ = require(ReplicatedFirst.Nexsys.Client.SingleTapDetector_)
+local PlayerData = require(ReplicatedFirst.Nexapp.Common.System.PlayerData)
+local ProgressFlagData = require(ReplicatedFirst.Nexapp.Data.ProgressFlagData)
 
 local ItemPlaceGui = LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("ItemPlaceGui") :: ScreenGui
+local TapFrame = ItemPlaceGui:WaitForChild("TapFrame"):: Frame
 local Frame = ItemPlaceGui:WaitForChild("Frame")
 local UpButton = Frame:WaitForChild("UpButton") :: ImageButton
 local DownButton = Frame:WaitForChild("DownButton"):: ImageButton
@@ -151,6 +154,7 @@ end
 function ItemPlacer_.Start(modelName: string)
 	-- 既存があればクリーン
 	cleanupGhost()
+	TapFrame.Visible = not PlayerData:IsProgressFlag(ProgressFlagData.Flag_FirstItemPlaceComplete)
 	ItemPlaceGui.Enabled = true
 
 	local itemsFolder = ReplicatedStorage:FindFirstChild("Shops")

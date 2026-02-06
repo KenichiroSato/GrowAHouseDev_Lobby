@@ -25,7 +25,7 @@ local bulkPurchaseRemote = remotes.BulkPurchase
 local purchaseRemote = remotes.Purchase
 
 local function onPurchaseEvent(player: Player, itemId: number, itemType: Enum.MarketplaceProductType)
-	print("onPurchaseEvent")
+	print("onPurchaseEvent:", itemId, itemType)
 	if not validateNumber(itemId) then
 		return
 	end
@@ -42,9 +42,9 @@ local function onPurchaseEvent(player: Player, itemId: number, itemType: Enum.Ma
 	end
 
 	if itemType == Enum.MarketplaceProductType.AvatarBundle then
-		--MarketplaceService:PromptBundlePurchase(player, itemId)
+		MarketplaceService:PromptBundlePurchase(player, itemId)
 	else
-		--MarketplaceService:PromptPurchase(player, itemId)
+		MarketplaceService:PromptPurchase(player, itemId)
 	end
 end
 

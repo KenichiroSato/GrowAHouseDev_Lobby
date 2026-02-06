@@ -1,13 +1,13 @@
 --!strict
 
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local BaseGui_ = require(ReplicatedFirst.Nexsys.Client.BaseGui_)
 local Types = require(ReplicatedFirst.Nexapp.Common.Types)
 local PlayerData = require(ReplicatedFirst.Nexapp.Common.System.PlayerData)
 local SystemDataModule_ = require(ReplicatedFirst.Nexsys.Client.SystemDataModule_)
-local TeleportService = game:GetService("TeleportService")
-local MAGIC_BATTLE_PLACE_ID = 72561878208250
-
+local PlaceIds = require(ReplicatedStorage.Script.PlaceIds)
+local TeleportPlaceFunction = ReplicatedStorage.RemoteEvent.TeleportPlaceFunction :: RemoteFunction
 
 --- @class ShopGui_ : BaseGui_
 local BattleDialogGui_ = {}
@@ -38,24 +38,26 @@ local function Init(self, gui : ScreenGui)
 	
 	self:SetupButtonByName("PlayButton", function()
 		print("selected")
-		--TeleportService:Teleport(MAGIC_BATTLE_PLACE_ID)
-		self.LoadingText.Visible = true
-		self.playButton.Visible = false
+		local success = TeleportPlaceFunction:InvokeServer(PlaceIds.PlaceName.MagicBattle)
+		if success then
+			self.LoadingText.Visible = true
+			self.playButton.Visible = false
 
-		local originalText = self.LoadingText.Text
-		local dotCount = 0
+			local originalText = self.LoadingText.Text
+			local dotCount = 0
 
-		task.spawn(function()
-			while self.LoadingText.Visible do
-				dotCount = dotCount + 1
-				if dotCount >= 5 then
-					dotCount = 0
+			task.spawn(function()
+				while self.LoadingText.Visible do
+					dotCount = dotCount + 1
+					if dotCount >= 5 then
+						dotCount = 0
+					end
+					self.LoadingText.Text = originalText .. string.rep(".", dotCount)
+					task.wait(1)
 				end
-				self.LoadingText.Text = originalText .. string.rep(".", dotCount)
-				task.wait(1)
-			end
-			self.LoadingText.Text = originalText
-		end)
+				self.LoadingText.Text = originalText
+			end)
+		end
 	end)
 	--[[
 	self:SetupButtonByName("ImageButton", function()
