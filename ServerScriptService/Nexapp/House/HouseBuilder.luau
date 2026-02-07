@@ -4,6 +4,7 @@ local CollectionService = game:GetService("CollectionService")
 local HttpService = game:GetService("HttpService")
 
 local ServerScriptService = game:GetService("ServerScriptService")
+local ServerStorage = game:GetService("ServerStorage")
 local HouseBaseManager = require(ServerScriptService.Nexapp.House.HouseBaseManager)
 local ServerRemoteSender = require(ServerScriptService.Nexsys.ServerRemoteSender)
 
@@ -18,6 +19,7 @@ local InstanceMover = require(ReplicatedStorage:WaitForChild("Script"):WaitForCh
 local remoteEventFolder = ReplicatedStorage:WaitForChild("RemoteEvent")
 local STR = require(ReplicatedStorage:WaitForChild("Script"):WaitForChild("Strings"))
 local placeEvent = remoteEventFolder:WaitForChild("HousePlaceEvent")
+local placeFromSampleEvent = remoteEventFolder:WaitForChild("HousePlaceFromSampleEvent")
 local MaterialConverter = require(ReplicatedStorage.Script.MaterialConverter)
 
 local PlayerManager: Types.PlayerManager = require(ServerScriptService:WaitForChild("Nexapp"):WaitForChild("Player"):WaitForChild("PlayerManager"))
@@ -93,11 +95,7 @@ local function RebuildHouse(player: Player)
 	end
 end
 
---========================
--- public method
---========================
-
-function HouseBuilder.PlaceBuildingPart(player: Player, partName: string, position: Vector3, yawRadian: number, color: Color3, material: Enum.Material)
+local function PlaceBuildingPart(player: Player, partName: string, position: Vector3, yawRadian: number, color: Color3, material: Enum.Material)
 	if typeof(position) == "Vector3" and typeof(yawRadian) == "number" then
 		
 		if not PlacementValidator.Validate(player, position) then
@@ -128,6 +126,23 @@ function HouseBuilder.PlaceBuildingPart(player: Player, partName: string, positi
 	end
 end
 
+local function BuildFromSample(player: Player)
+	local samplePart = ServerStorage:WaitForChild("SampleHouse"):WaitForChild("SamplePart"):Clone()
+	local basePart = HouseBaseManager.GetBase(player)
+	
+	if basePart and samplePart and samplePart:IsA("BasePart") then
+		samplePart.Parent = basePart
+		samplePart:PivotTo(basePart.CFrame)
+	end
+
+	
+end
+
+--========================
+-- public method
+--========================
+
+
 function HouseBuilder.bindEvents()
 	
 	--セーブデータロード時の家復元
@@ -136,7 +151,8 @@ function HouseBuilder.bindEvents()
 	end)
 	
 	-- 配置イベント
-	placeEvent.OnServerEvent:Connect(HouseBuilder.PlaceBuildingPart)
+	placeEvent.OnServerEvent:Connect(BuildFromSample) --(PlaceBuildingPart)
+	placeFromSampleEvent.OnServerEvent:Connect(BuildFromSample)
 end
 
 
