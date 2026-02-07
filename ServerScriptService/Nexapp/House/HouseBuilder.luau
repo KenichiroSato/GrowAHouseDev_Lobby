@@ -97,6 +97,37 @@ end
 -- public method
 --========================
 
+function HouseBuilder.PlaceBuildingPart(player: Player, partName: string, position: Vector3, yawRadian: number, color: Color3, material: Enum.Material)
+	if typeof(position) == "Vector3" and typeof(yawRadian) == "number" then
+		
+		if not PlacementValidator.Validate(player, position) then
+			return
+		end
+		
+		local buildItem = Create(player, partName, position, yawRadian, color, material)
+		local instanceId = HttpService:GenerateGUID(false)
+		buildItem:SetAttribute(STR.InstanceId, instanceId)
+		
+		local relCords = LocalCordinateHelper.GetRelativeCordinates(player, buildItem)
+		local housePart: Types.HousePart = {
+			Id = instanceId,
+			ModelName = partName,
+			Rel = relCords
+		}
+		local buildingPart: Types.BuildingPart = {
+			HousePart = housePart,
+			ColorR = math.floor(color.R*255),
+			ColorG = math.floor(color.G*255),
+			ColorB = math.floor(color.B*255),
+			Material = MaterialConverter.FromEnumToString(material),
+		}
+		local gamePlayer = PlayerManager.GetGamePlayer(player)
+		if housePart and gamePlayer then
+			gamePlayer:AddBuildingPart(buildingPart)
+		end
+	end
+end
+
 function HouseBuilder.bindEvents()
 	
 	--セーブデータロード時の家復元
@@ -105,36 +136,7 @@ function HouseBuilder.bindEvents()
 	end)
 	
 	-- 配置イベント
-	placeEvent.OnServerEvent:Connect(function(player: Player, partName: string, position: Vector3, yawRadian: number, color: Color3, material: Enum.Material)
-		if typeof(position) == "Vector3" and typeof(yawRadian) == "number" then
-			
-			if not PlacementValidator.Validate(player, position) then
-				return
-			end
-			
-			local buildItem = Create(player, partName, position, yawRadian, color, material)
-			local instanceId = HttpService:GenerateGUID(false)
-			buildItem:SetAttribute(STR.InstanceId, instanceId)
-			
-			local relCords = LocalCordinateHelper.GetRelativeCordinates(player, buildItem)
-			local housePart: Types.HousePart = {
-				Id = instanceId,
-				ModelName = partName,
-				Rel = relCords
-			}
-			local buildingPart: Types.BuildingPart = {
-				HousePart = housePart,
-				ColorR = math.floor(color.R*255),
-				ColorG = math.floor(color.G*255),
-				ColorB = math.floor(color.B*255),
-				Material = MaterialConverter.FromEnumToString(material),
-			}
-			local gamePlayer = PlayerManager.GetGamePlayer(player)
-			if housePart and gamePlayer then
-				gamePlayer:AddBuildingPart(buildingPart)
-			end
-		end
-	end)
+	placeEvent.OnServerEvent:Connect(HouseBuilder.PlaceBuildingPart)
 end
 
 
