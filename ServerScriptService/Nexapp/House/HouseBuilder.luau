@@ -133,9 +133,29 @@ local function BuildFromSample(player: Player)
 	if basePart and samplePart and samplePart:IsA("BasePart") then
 		samplePart.Parent = basePart
 		samplePart:PivotTo(basePart.CFrame)
+		
+		for _, child in ipairs(samplePart:GetChildren()) do
+			if child:IsA("BasePart") then
+				local _, yaw, _ = child.CFrame:ToEulerAnglesYXZ()
+				PlaceBuildingPart(player, child.Name, child:GetPivot().Position, yaw, child.Color, child.Material)
+				
+			elseif child:IsA("Model") then
+				local pivot = child:GetPivot()
+				local _, yaw, _ = pivot:ToEulerAnglesYXZ()
+				local color = Color3.new(1, 1, 1)
+				local material = Enum.Material.Plastic
+				for _, part in ipairs(child:GetDescendants()) do
+					if part:IsA("BasePart") and not CollectionService:HasTag(part, STR.TAG_IgnoreColor) then
+						color = part.Color
+						material = part.Material
+						break
+					end
+				end
+				PlaceBuildingPart(player, child.Name, pivot.Position, yaw, color, material)
+			end
+		end
 	end
-
-	
+	samplePart:Destroy()
 end
 
 --========================
