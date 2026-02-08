@@ -25,7 +25,7 @@ local Colors = {
 	BrickColor.new("Bright orange"),
 	--BrickColor.new("Deep orange"),
 	BrickColor.new("Really red"),
-	--BrickColor.new("Dark  red"),
+	BrickColor.new("Crimson"),
 	BrickColor.new("Pink"),
 	BrickColor.new("Bright purple"),
 	BrickColor.new("Royal purple"),

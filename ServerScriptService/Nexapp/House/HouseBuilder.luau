@@ -129,8 +129,9 @@ local function PlaceBuildingPart(player: Player, partName: string, position: Vec
 	end
 end
 
-local function BuildFromSample(player: Player)
-	local samplePart = ServerStorage:WaitForChild("SampleHouse"):WaitForChild("SamplePart"):Clone()
+local function BuildFromSample(player: Player, sampleName: string)
+	local partName = "SamplePart"..sampleName
+	local samplePart = ServerStorage:WaitForChild("SampleHouse"):WaitForChild(partName):Clone()
 	local basePart = HouseBaseManager.GetBase(player)
 	
 	if basePart and samplePart and samplePart:IsA("BasePart") then
@@ -174,7 +175,7 @@ function HouseBuilder.bindEvents()
 	end)
 	
 	-- 配置イベント
-	placeEvent.OnServerEvent:Connect(BuildFromSample) --(PlaceBuildingPart)
+	placeEvent.OnServerEvent:Connect(PlaceBuildingPart)
 	placeFromSampleEvent.OnServerEvent:Connect(BuildFromSample)
 end
 
