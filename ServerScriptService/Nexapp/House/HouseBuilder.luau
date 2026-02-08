@@ -23,6 +23,7 @@ local placeFromSampleEvent = remoteEventFolder:WaitForChild("HousePlaceFromSampl
 local MaterialConverter = require(ReplicatedStorage.Script.MaterialConverter)
 
 local PlayerManager: Types.PlayerManager = require(ServerScriptService:WaitForChild("Nexapp"):WaitForChild("Player"):WaitForChild("PlayerManager"))
+local ColorMaterialStore = require(ServerScriptService:WaitForChild("Nexapp"):WaitForChild("Player"):WaitForChild("ColorMaterialStore"))
 local LocalCordinateHelper = require(ServerScriptService:WaitForChild("Nexapp"):WaitForChild("House"):WaitForChild("LocalCordinateHelper"))
 local PlacementValidator = require(ServerScriptService.Nexapp.House.PlacementValidator)
 local SaveDataLoadedEvent = ReplicatedStorage:WaitForChild("BindableEvent"):WaitForChild("SaveDataLoadedEvent")
@@ -122,6 +123,8 @@ local function PlaceBuildingPart(player: Player, partName: string, position: Vec
 		local gamePlayer = PlayerManager.GetGamePlayer(player)
 		if housePart and gamePlayer then
 			gamePlayer:AddBuildingPart(buildingPart)
+			ColorMaterialStore.SetColor(player, partName, color)
+			ColorMaterialStore.SetMaterial(player, partName, material)
 		end
 	end
 end
