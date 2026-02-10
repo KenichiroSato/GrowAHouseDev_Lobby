@@ -7,6 +7,7 @@ local Types = require(ReplicatedFirst.Nexapp.Common.Types)
 local PlayerData = require(ReplicatedFirst.Nexapp.Common.System.PlayerData)
 local SystemDataModule_ = require(ReplicatedFirst.Nexsys.Client.SystemDataModule_)
 local ProgressFlagData = require(ReplicatedFirst.Nexapp.Data.ProgressFlagData)
+local LogModule = require(ReplicatedFirst.Nexsys.Common.LogModule)
 
 local selectEvent = ReplicatedStorage:WaitForChild("RemoteEvent"):WaitForChild("HousePlaceFromSampleEvent")
 
@@ -34,6 +35,12 @@ local function OnSelected(self, name: string)
 		selectEvent:FireServer(name)
 	end
 	hasSelected = true
+	
+	local logParam = name
+	if logParam == "" then
+		logParam = "Self"
+	end
+	LogModule:LogCustomEventWithParams("InitialHouseSelect", logParam)
 	self:Hide()	
 end
 

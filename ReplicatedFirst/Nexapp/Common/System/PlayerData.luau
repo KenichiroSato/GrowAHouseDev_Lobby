@@ -358,7 +358,7 @@ function PlayerData:ResetProgressFlag(flagKey)
 end
 
 function PlayerData:IsProgressFlag(flagKey)
-	return self:GetSaveDataKey2(PlayerSaveTable.Keys.ProgressFlags, flagKey)
+	return self:GetSaveDataKey2(PlayerSaveTable.Keys.ProgressFlags, flagKey) or false
 end
 
 ----------------------------------------------------------------------------------------------------
