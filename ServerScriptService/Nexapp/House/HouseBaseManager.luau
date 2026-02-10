@@ -35,6 +35,12 @@ function HouseBaseManager.TeleportToHouse(player: Player, isInitial:boolean): bo
 	local character = player.Character
 	if not character then return false end
 	
+	local hum = character.Humanoid :: Humanoid
+	if hum and hum.Sit then
+		hum.Sit = false
+		task.wait(0.1)
+	end
+	
 	character:PivotTo(spawnPosition.CFrame)
 	return true
 end

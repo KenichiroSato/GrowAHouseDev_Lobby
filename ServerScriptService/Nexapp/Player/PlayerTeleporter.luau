@@ -19,6 +19,12 @@ local function TeleportToShop(player, shopName: string): boolean
 		return false
 	end
 
+	local humanoid = character:FindFirstChild("Humanoid")
+	if humanoid and humanoid.Sit then
+		humanoid.Sit = false
+		task.wait(0.1)
+	end
+
 	character:PivotTo(position.CFrame)
 	return true
 end

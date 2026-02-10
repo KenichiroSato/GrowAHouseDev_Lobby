@@ -82,7 +82,7 @@ local function Init(self, gui : ScreenGui)
 	self.zone.localPlayerEntered:Connect(function(player)
 		isInHouse = true
 	end)
-	self.zone.playerExited:Connect(function(player)
+	self.zone.localPlayerExited:Connect(function(player)
 		isInHouse = false
 	end)
 	
