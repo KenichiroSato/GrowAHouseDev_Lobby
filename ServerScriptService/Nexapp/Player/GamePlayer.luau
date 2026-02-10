@@ -30,8 +30,22 @@ local SaveDataLoadedEvent = ReplicatedStorage:WaitForChild("BindableEvent"):Wait
 local GamePlayer = {}
 GamePlayer.__index = GamePlayer
 setmetatable(GamePlayer, BasePlayer)
-----------------------------------------------------------------------------------------------------
---
+------------------------------------a----------------------------------------------------------------
+-- Private function
+------------------------------------a----------------------------------------------------------------
+local function TeleportToHouse(self)
+	if self.playerData == nil then
+		print("Teleport To House playerData not ready")
+		return
+	end
+	local isInitial = not self.playerData:IsProgressFlag(ProgressFlagData.Flag_FirstTalkEnd)
+	HouseBaseManager.TeleportToHouse(self.Player, isInitial)
+end
+
+------------------------------------a----------------------------------------------------------------
+-- Public function
+------------------------------------a----------------------------------------------------------------
+
 function GamePlayer.new(player: Player)
 	local self = setmetatable(BasePlayer.new(player), GamePlayer)
 	GamePlayer.Init(self, player)
@@ -85,7 +99,7 @@ function GamePlayer:onCharacterAdded(_chara: Model)
 
 	InstanceManager.CreateComponentInstance(_chara)
 	self:SetCollisionGroup("Character")
-	HouseBaseManager.TeleportToHouse(self.Player)
+	TeleportToHouse(self)
 
 end
 ----------------------------------------------------------------------------------------------------
@@ -123,7 +137,7 @@ function GamePlayer:onSaveDataLoaded(saveDataIns)
 	--self.playerData:ResetFurnitures()
 	--self.playerData:ResetPurchasedItem()
 	SaveDataLoadedEvent:Fire(player)
-	HouseBaseManager.TeleportToHouse(player)
+	TeleportToHouse(self)
 	
 	self.coinGenerator:Start()
 	

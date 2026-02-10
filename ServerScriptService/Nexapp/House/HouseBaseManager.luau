@@ -27,10 +27,11 @@ local function init()
 end
 init()
 
-function HouseBaseManager.TeleportToHouse(player: Player): boolean
+function HouseBaseManager.TeleportToHouse(player: Player, isInitial:boolean): boolean
 	local baseModel = assignedBases[player]
 	if not baseModel then return false end
-	local spawnPosition = baseModel:FindFirstChild("SpawnPosition"):: BasePart
+	local partName = isInitial and "InitialSpawnPosition" or "SpawnPosition"
+	local spawnPosition = baseModel:FindFirstChild(partName):: BasePart
 	local character = player.Character
 	if not character then return false end
 	
