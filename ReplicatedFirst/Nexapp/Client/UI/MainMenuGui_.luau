@@ -154,6 +154,12 @@ function MainMenuGui_:OnShow()
 end
 
 function MainMenuGui_:onUpdate(dt: number)
+	self.updateTimer = (self.updateTimer or 0) + dt
+	if self.updateTimer < 0.5 then
+		return
+	end
+	self.updateTimer -= 0.5
+
 	if CanShow(self) then
 		self:SetShowHide(true)
 		local num = PlayerData:GetPlacedItemNum()

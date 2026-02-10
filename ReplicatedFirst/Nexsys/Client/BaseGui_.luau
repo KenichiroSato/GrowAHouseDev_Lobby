@@ -242,7 +242,7 @@ function BaseGui_:SetFlyInShowHide(isActive : boolean, flyInTime : number?, dir 
 
 	self.isFlyInShowHide = isActive
 	self.flyMoveDir = dir or BaseGui_.FlyMoveDir.Down
-	self.animTime = flyInTime or 0.5
+	self.animTime = flyInTime or 0.3
 end
 ----------------------------------------------------------------------------------------------------
 -- SetShowHide
@@ -460,13 +460,13 @@ end
 ----------------------------------------------------------------------------------------------------
 -- FlyInUIMove
 function BaseGui_:FlyInUIMove()
-	self:AnimateUIMove(self:getAnimMoveOutPos(), self.framePos, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	self:AnimateUIMove(self:getAnimMoveOutPos(), self.framePos, Enum.EasingStyle.Circular, Enum.EasingDirection.Out)
 end
 ----------------------------------------------------------------------------------------------------
 -- FlyOutUIMove
 function BaseGui_:HideWithFlyOutUIMove()
 	self.state = State.Hiding
-	self:AnimateUIMove(self.framePos, self:getAnimMoveOutPos(), Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	self:AnimateUIMove(self.framePos, self:getAnimMoveOutPos(), Enum.EasingStyle.Circular, Enum.EasingDirection.In)
 	task.spawn(function()
 		task.wait(self.animTime)
 		self:setGuiEnabled(false)
