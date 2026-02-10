@@ -131,7 +131,9 @@ Players.PlayerRemoving:Connect(function(player)
 	HouseBaseManager.Release(player)
 end)
 
-teleportToHomeEvent.OnServerInvoke = HouseBaseManager.TeleportToHouse
+teleportToHomeEvent.OnServerInvoke = function(player, name:string)
+	return HouseBaseManager.TeleportToHouse(player, false)
+end
 
 getHouseBaseFunction.OnServerInvoke = HouseBaseManager.GetHouseAreaVolume
 
