@@ -27,8 +27,9 @@ local function init()
 end
 init()
 
-local function TeleportToHouse(player: Player): boolean
+function HouseBaseManager.TeleportToHouse(player: Player): boolean
 	local baseModel = assignedBases[player]
+	if not baseModel then return false end
 	local spawnPosition = baseModel:FindFirstChild("SpawnPosition"):: BasePart
 	local character = player.Character
 	if not character then return false end
@@ -88,10 +89,7 @@ function HouseBaseManager.Assign(player: Player): Model?
 	setPlayerInfoOnBase(baseModel, player)
 
 
-	TeleportToHouse(player)
-	player.CharacterAdded:Connect(function(character)
-		TeleportToHouse(player)
-	end)
+
 	return baseModel
 end
 
@@ -132,7 +130,7 @@ Players.PlayerRemoving:Connect(function(player)
 	HouseBaseManager.Release(player)
 end)
 
-teleportToHomeEvent.OnServerInvoke = TeleportToHouse
+teleportToHomeEvent.OnServerInvoke = HouseBaseManager.TeleportToHouse
 
 getHouseBaseFunction.OnServerInvoke = HouseBaseManager.GetHouseAreaVolume
 

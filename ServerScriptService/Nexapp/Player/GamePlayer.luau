@@ -21,6 +21,7 @@ local OrderedSaveDataManager = require(ServerScriptService.Nexsys.OrderedSaveDat
 local CoinGenerator = require(ServerScriptService.Nexapp.Player.CoinGenerator)
 local TutorialController = require(ServerScriptService.Nexapp.System.TutorialController)
 local LogDefine = require(ServerScriptService.Nexapp.System.LogDefine)
+local HouseBaseManager = require(ServerScriptService.Nexapp.House.HouseBaseManager)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SaveDataLoadedEvent = ReplicatedStorage:WaitForChild("BindableEvent"):WaitForChild("SaveDataLoadedEvent")
@@ -84,6 +85,7 @@ function GamePlayer:onCharacterAdded(_chara: Model)
 
 	InstanceManager.CreateComponentInstance(_chara)
 	self:SetCollisionGroup("Character")
+	HouseBaseManager.TeleportToHouse(self.Player)
 
 end
 ----------------------------------------------------------------------------------------------------
@@ -121,6 +123,7 @@ function GamePlayer:onSaveDataLoaded(saveDataIns)
 	--self.playerData:ResetFurnitures()
 	--self.playerData:ResetPurchasedItem()
 	SaveDataLoadedEvent:Fire(player)
+	HouseBaseManager.TeleportToHouse(player)
 	
 	self.coinGenerator:Start()
 	
