@@ -51,7 +51,7 @@ function BattleIconGui_.new(...)
 end
 
 function BattleIconGui_:onUpdate(dt: number)
-	local shouldShow = PlayerData:IsProgressFlag(ProgressFlagData.Flag_FirstItemPlaceComplete)
+	local shouldShow = PlayerData:IsProgressFlag(ProgressFlagData.Flag_FirstBuildComplete)
 	self:SetEnabled(shouldShow)
 end
 
