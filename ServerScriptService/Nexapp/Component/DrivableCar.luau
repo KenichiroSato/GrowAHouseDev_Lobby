@@ -131,6 +131,23 @@ function DrivableCar:Init(ins : Model)
 	-- warn("DrivableCar:Init")
 	task.wait(3)
 	self.tire = ins:FindFirstChild("FrontLeftTire", true)
+	local Chassis = ins:FindFirstChild("Chassis", true)
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Drive"
+	prompt.ObjectText = "Car"
+	prompt.RequiresLineOfSight = false	
+	prompt.Parent = Chassis
+
+	prompt.Triggered:Connect(function(player)
+		if player.Character and player.Character:FindFirstChild("Humanoid") then
+			ins.DriveSeat:Sit(player.Character.Humanoid)
+		end
+	end)
+
+	ins.DriveSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
+		prompt.Enabled = not ins.DriveSeat.Occupant
+	end)
 	-- 3. 初期位置をランダムに選んでワープ
 	Start(self, ins)
 
