@@ -71,7 +71,10 @@ local function Start(self, ins: Model)
 
 	car.DriveSeat.Changed:connect(function(property)
 		if property == "Occupant" then
-			if car.DriveSeat.Occupant then
+			local isOccupant = car.DriveSeat.Occupant
+			self.floating.CanCollide = not isOccupant
+			self.floating.CanQuery = not isOccupant
+			if isOccupant then
 				car.EngineBlock.Running.Pitch = 1
 				car.EngineBlock.Running:Play()
 				local player = game.Players:GetPlayerFromCharacter(car.DriveSeat.Occupant.Parent)
@@ -87,7 +90,7 @@ local function Start(self, ins: Model)
 			end
 		end
 	end)
-
+--[[
 	RunService.Stepped:Connect(function()
 		for i, part in pairs(car:GetChildren()) do
 			if part.Name == "Thruster" then
@@ -112,7 +115,7 @@ local function Start(self, ins: Model)
 			end
 		end
 	end)
-	
+]]
 end
 
 ----------------------------------------------------------------------------------------------------
@@ -129,6 +132,7 @@ function DrivableCar:Init(ins : Model)
 	-- warn("DrivableCar:Init")
 	task.wait(3)
 	self.tire = ins:FindFirstChild("FrontLeftTire", true)
+	self.floating = ins:FindFirstChild("Floating", true)
 	local Chassis = ins:FindFirstChild("Chassis", true)
 
 	local prompt = Instance.new("ProximityPrompt")

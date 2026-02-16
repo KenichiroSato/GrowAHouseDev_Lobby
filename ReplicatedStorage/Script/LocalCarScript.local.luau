@@ -181,6 +181,8 @@ end
 				UpdateThruster(part)
 			end
 		end
+		local ratio = car.DriveSeat.Velocity.magnitude / stats.Speed.Value
+		car.EngineBlock.Running.Pitch = 1 + ratio / 4
 	end
 	for i, v in pairs(car:GetChildren()) do
 		if v:FindFirstChild("BodyThrust") then
