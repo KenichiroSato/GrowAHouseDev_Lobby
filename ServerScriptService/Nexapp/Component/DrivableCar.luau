@@ -145,8 +145,47 @@ function DrivableCar:Init(ins : Model)
 		end
 	end)
 
+	local initialPivot = ins:GetPivot()
+	local activeResetTask = nil
+
+	local function resetCar()
+		if activeResetTask then
+			task.cancel(activeResetTask)
+			activeResetTask = nil
+		end
+		
+		activeResetTask = task.delay(10, function()
+			if not ins.DriveSeat.Occupant then
+				ins:PivotTo(initialPivot)
+				if ins.PrimaryPart then
+					ins.PrimaryPart.AssemblyLinearVelocity = Vector3.zero
+					ins.PrimaryPart.AssemblyAngularVelocity = Vector3.zero
+				end
+			end
+			activeResetTask = nil
+		end)
+	end
+
+	local currentDriver = nil
+
 	ins.DriveSeat:GetPropertyChangedSignal("Occupant"):Connect(function()
-		prompt.Enabled = not ins.DriveSeat.Occupant
+		local occupant = ins.DriveSeat.Occupant
+		prompt.Enabled = not occupant
+
+		if occupant then
+			currentDriver = occupant.Parent
+			if activeResetTask then
+				task.cancel(activeResetTask)
+				activeResetTask = nil
+			end
+		else
+			if currentDriver then
+				local exitCFrame = ins:GetPivot() * CFrame.new(10, 0, 0)
+				currentDriver:PivotTo(exitCFrame)
+				currentDriver = nil
+			end
+			resetCar()
+		end
 	end)
 	-- 3. 初期位置をランダムに選んでワープ
 	Start(self, ins)
