@@ -135,6 +135,7 @@ function DrivableCar:Init(ins : Model)
 	prompt.ActionText = "Drive"
 	prompt.ObjectText = "Car"
 	prompt.RequiresLineOfSight = false	
+	prompt.MaxActivationDistance = 15
 	prompt.Parent = Chassis
 
 	prompt.Triggered:Connect(function(player)
