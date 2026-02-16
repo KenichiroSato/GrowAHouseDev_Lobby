@@ -3,6 +3,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ComponentBase = require(ReplicatedFirst.Nexsys.Common.Component.ComponentBase)
 local CollectionService = game:GetService("CollectionService")
+local RunService = game:GetService("RunService")
 
 --- @class DrivableCar : ComponentBase
 local DrivableCar = {}
@@ -87,9 +88,7 @@ local function Start(self, ins: Model)
 		end
 	end)
 
-	--spawn(function()
-	while true do
-		game:GetService("RunService").Stepped:wait()
+	RunService.Stepped:Connect(function()
 		for i, part in pairs(car:GetChildren()) do
 			if part.Name == "Thruster" then
 				UpdateThruster(part)
@@ -112,8 +111,7 @@ local function Start(self, ins: Model)
 				bodyGyro.MaxTorque = Vector3.new()
 			end
 		end
-	end
-	--end)
+	end)
 	
 end
 
@@ -156,7 +154,7 @@ function DrivableCar:Init(ins : Model)
 		
 		activeResetTask = task.delay(10, function()
 			if not ins.DriveSeat.Occupant then
-				ins:PivotTo(initialPivot)
+				ins.DriveSeat:PivotTo(initialPivot)
 				if ins.PrimaryPart then
 					ins.PrimaryPart.AssemblyLinearVelocity = Vector3.zero
 					ins.PrimaryPart.AssemblyAngularVelocity = Vector3.zero
@@ -180,7 +178,7 @@ function DrivableCar:Init(ins : Model)
 			end
 		else
 			if currentDriver then
-				local exitCFrame = ins:GetPivot() * CFrame.new(10, 0, 0)
+				local exitCFrame = ins.DriveSeat:GetPivot() * CFrame.new(10, 0, 0)
 				currentDriver:PivotTo(exitCFrame)
 				currentDriver = nil
 			end
